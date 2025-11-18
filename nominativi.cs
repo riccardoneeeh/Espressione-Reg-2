@@ -36,7 +36,7 @@ public class nominativi
     {
         List<string> result;
 
-        // 1️⃣ PRIORITÀ 1: Atomo (sottostringa esatta)
+        //  PRIORITÀ 1: Atomo (sottostringa esatta)
         string atom = Regex.Escape(input);
         result = _studenti
             .Where(s => Regex.IsMatch(s, atom, RegexOptions.IgnoreCase))
@@ -48,7 +48,7 @@ public class nominativi
             return result;
         }
 
-        // 2️⃣ PRIORITÀ 2: Gruppo (OR di tutti i caratteri)
+        //  PRIORITÀ 2: Gruppo (OR di tutti i caratteri)
         string group = "(" + string.Join("|", input.ToCharArray()) + ")";
         result = _studenti
             .Where(s => Regex.IsMatch(s, group, RegexOptions.IgnoreCase))
@@ -60,7 +60,7 @@ public class nominativi
             return result;
         }
 
-        // 3️⃣ PRIORITÀ 3: Range min-max (A-Z, a-z e spazio)
+        // PRIORITÀ 3: Range min-max (A-Z, a-z e spazio)
         char min = input.ToLower().Min();
         char max = input.ToLower().Max();
 
